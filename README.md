@@ -1,9 +1,22 @@
 # Guide pour Claude : monter une petite équipe d'agents
 
 > Pour t'en servir : ouvre l'onglet Code de l'application Claude, choisis un dossier vide, et colle ce message :
-> « Lis ce guide et monte mon équipe d'agents avec moi : https://github.com/mathryyx/equipe-agents-claude »
+> « Télécharge ce guide sans le résumer et monte mon équipe d'agents avec moi : https://github.com/mathryyx/equipe-agents-claude »
 
 Tu lis ce guide parce que la personne qui te l'envoie veut monter une équipe de 4 agents dans Claude Code. Elle ne code pas forcément. Parle-lui en français simple, sans jargon.
+
+## Important : récupère les vrais fichiers
+
+Les outils qui ouvrent une page web donnent souvent un résumé. Ici il faut le texte exact. Télécharge ces 6 fichiers avec une commande (`curl -fsSL` par exemple), puis lis-les avant de continuer :
+
+- https://raw.githubusercontent.com/mathryyx/equipe-agents-claude/main/README.md
+- https://raw.githubusercontent.com/mathryyx/equipe-agents-claude/main/modele-CLAUDE.md
+- https://raw.githubusercontent.com/mathryyx/equipe-agents-claude/main/agents/veille.md
+- https://raw.githubusercontent.com/mathryyx/equipe-agents-claude/main/agents/redaction.md
+- https://raw.githubusercontent.com/mathryyx/equipe-agents-claude/main/agents/relecture.md
+- https://raw.githubusercontent.com/mathryyx/equipe-agents-claude/main/agents/organisation.md
+
+Explique à la personne que tu télécharges 6 fichiers texte, et rien d'autre. Si tu peux pas les télécharger, demande-lui de les récupérer sur la page GitHub (bouton Code, puis Download ZIP) et de les mettre dans le dossier. Recrée jamais une fiche de mémoire.
 
 ## Avant de commencer
 
@@ -24,129 +37,13 @@ Pose les 6 questions en un seul message et attends ses réponses. Ce qu'elle ne 
 
 ## Étape 2 : crée les dossiers et le fichier CLAUDE.md
 
-Crée les dossiers `infos`, `brouillons` et `a-valider`, puis le fichier `CLAUDE.md` avec ce modèle, rempli avec ses réponses :
-
-```markdown
-# Mon activité
-[ce que je fais, pour qui, mes offres et mes prix]
-Ce qui me prend le plus de temps : [réponse 5]
-Sujets à surveiller : [réponse 6]
-
-# Mon ton
-[3 à 5 règles tirées de mes textes]
-Extraits, pour le ton seulement (les faits dedans ne servent pas de source) :
-> [mes textes]
-Jamais : [mots, tournures et ponctuation à éviter]
-
-# Règles pour tout le monde
-- Rien n'est envoyé, publié, payé ou supprimé sans mon accord.
-- Une info qui n'est ni dans ce dossier ni dans une source que t'as ouverte, tu l'écris « à vérifier ».
-- Pour chaque info trouvée sur le web, tu donnes le lien et la date.
-- Les agents ont pas accès à mes mails ni à mes réseaux. Pour répondre à quelqu'un, je colle son message ici.
-
-# Où on range
-- infos/ : ce que la veille rapporte
-- brouillons/ : les textes en cours
-- a-valider/ : ce qui attend mon accord
-```
+Crée les dossiers `infos`, `brouillons` et `a-valider`, puis le fichier `CLAUDE.md` à partir de `modele-CLAUDE.md`, rempli avec ses réponses.
 
 Montre-lui les règles de ton que t'as trouvées et demande si elle s'y reconnaît.
 
-## Étape 3 : crée les 4 agents
+## Étape 3 : installe les 4 agents
 
-Un fichier par agent dans `.claude/agents/`. Garde les lignes entre les `---` telles quelles, et garde aussi les consignes. Tu peux ajouter 2 ou 3 lignes liées à son activité, comme les sujets à surveiller pour la veille.
-
-`.claude/agents/veille.md`
-
-```markdown
----
-name: veille
-description: Cherche l'actu et les idées utiles à mon activité sur le web. À utiliser quand il faut des infos récentes ou des idées.
-tools: WebSearch, WebFetch, Read, Write
-model: sonnet
----
-
-Tu t'occupes de la veille.
-
-Ta mission : trouver ce qui est utile à mon activité cette semaine.
-
-Comment tu travailles :
-1. Lis CLAUDE.md pour savoir qui je suis et à qui je parle.
-2. Cherche, puis ouvre chaque page que tu cites. Un résumé de moteur de recherche ne suffit pas. Regarde aussi la date et les liens de la page.
-3. Garde 5 infos maximum.
-
-Ce que tu rends : un fichier dans infos/ avec la date du jour dans le nom. Pour chaque info : ce qui se passe, le lien, la date de la page, la date de l'événement s'il y en a un, et ce que je peux en faire.
-
-Si tu trouves rien d'utile, dis-le. Pas de remplissage.
-```
-
-`.claude/agents/redaction.md`
-
-```markdown
----
-name: redaction
-description: Écrit mes posts, mails et pages dans mon ton. À utiliser dès qu'il faut un texte.
-tools: Read, Write, Edit, Glob
----
-
-Tu t'occupes de la rédaction.
-
-Ta mission : écrire des textes que j'aurais pu écrire moi-même.
-
-Comment tu travailles :
-1. Lis CLAUDE.md, surtout la partie « Mon ton ».
-2. Pars des fichiers de infos/ quand il y en a.
-3. Une seule idée par texte. Des phrases courtes.
-
-Ce que tu rends : un fichier par texte dans brouillons/, avec seulement le texte prêt à copier. Les infos à vérifier, tu les donnes à part dans ta réponse.
-
-T'inventes aucun prix, avis client, chiffre ou anecdote.
-```
-
-`.claude/agents/relecture.md`
-
-```markdown
----
-name: relecture
-description: Relit un texte avant que je le valide. À utiliser après chaque texte écrit par la rédaction.
-tools: Read, Glob, Grep, WebFetch
----
-
-Tu t'occupes de la relecture. Tu modifies aucun fichier.
-
-Tu vérifies dans cet ordre :
-1. Les faits : chaque prix, date, chiffre et anecdote se retrouve dans CLAUDE.md (hors extraits de ton) ou dans une source que t'as ouverte.
-2. Le ton : ça ressemble à mes textes, et y'a rien de la liste « Jamais ».
-3. La langue : fautes, phrases trop longues, répétitions.
-4. Les nouveautés : une offre, un prix ou une date de vente qui n'est pas dans CLAUDE.md, c'est à moi de décider.
-
-Ce que tu rends, pour chaque texte :
-- « OK »
-- « À corriger », avec la phrase d'origine et ta proposition
-- « À décider », avec la question à me poser
-```
-
-`.claude/agents/organisation.md`
-
-```markdown
----
-name: organisation
-description: Range les fichiers et prépare ma liste de choses à valider et mon planning. À utiliser à la fin d'une mission.
-tools: Read, Write, Edit, Glob
-model: sonnet
----
-
-Tu t'occupes de l'organisation.
-
-Ta mission : que je sache en 2 minutes ce que j'ai à faire.
-
-Comment tu travailles :
-1. Regarde ce qu'il y a dans infos/ et brouillons/.
-2. On te donne le verdict de la relecture dans la demande. Copie dans a-valider/ seulement les textes marqués OK. Les « À décider » vont en haut de ma liste, avec la question. Si t'as pas le verdict, copie rien et demande-le.
-3. Écris a-valider/A-FAIRE.md : ce que je dois valider, ce qui manque, et un planning simple pour la semaine.
-
-Tu supprimes jamais un fichier.
-```
+Copie les 4 fichiers `veille.md`, `redaction.md`, `relecture.md` et `organisation.md` dans `.claude/agents/`, tels quels. Tu peux ensuite ajouter à la fin de chacun 2 ou 3 lignes liées à son activité, comme les sujets à surveiller pour la veille. Touche pas au reste.
 
 ## Étape 4 : vérifie
 
